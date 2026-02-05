@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Black/Blue Theme */
+    background: radial-gradient(circle at center, #0a0e17 0%, #000000 100%);
+    padding: 20px;
+    color: #e0e0e0;
+}
+
+.container {
+    width: 690px;
+    max-width: 100%;
+    /* Dark Glass with Blue hint */
+    background: rgba(10, 14, 23, 0.95);
+    border: 1px solid rgba(0, 140, 255, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    /* Red/Blue shadow glow */
+    box-shadow: 0 0 20px rgba(0, 140, 255, 0.1), 0 0 40px rgba(255, 0, 85, 0.1);
+}
+
+.main-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    /* Red/Yellow Gradient for Text */
+    background: linear-gradient(to right, #ffdd00, #ff0055);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.Text {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 10px;
+    background: #111;
+    position: relative;
+}
+
+.Text textarea {
+    width: 100%;
+    height: 250px;
+    border: none;
+    outline: none;
+    background: none;
+    font-size: 18px;
+    resize: none;
+    padding: 10px;
+    color: #fff;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: #111;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #ff0055;
+        border-radius: 5px;
+    }
+}
+
+.Text textarea::placeholder {
+    color: #555;
+}
+
+.Text textarea:first-child {
+    border-right: 1px solid #333;
+}
+
+.selectArea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background: #0f0f13;
+    padding: 20px;
+    border-radius: 10px;
+    flex-wrap: wrap;
+    /* Increased gap as requested */
+    gap: 40px;
+    border: 1px solid #333;
+}
+
+.select1,
+.select2 {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    /* Increased gap */
+    justify-content: center;
+}
+
+.select1 {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.select2 {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.select1 img,
+.select2 img {
+    width: 25px;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    /* Red (#ff0055) filter for Black SVGs */
+    filter: invert(13%) sepia(94%) saturate(7466%) hue-rotate(338deg) brightness(88%) contrast(112%);
+    opacity: 1;
+}
+
+.select1 img:hover,
+.select2 img:hover {
+    transform: scale(1.2);
+    /* Lighter on hover */
+    filter: invert(13%) sepia(94%) saturate(7466%) hue-rotate(338deg) brightness(120%) contrast(112%);
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    padding: 12px 15px;
+    /* Blue Border */
+    border: 1px solid #0055ff;
+    border-radius: 8px;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+select:focus {
+    /* Red Border on focus */
+    border-color: #ff0055;
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+}
+
+select option {
+    background: #000;
+    color: #fff;
+}
+
+button#transfer {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+    color: #000;
+    /* Black text on bright button */
+    /* Yellow -> Red Gradient Button */
+    background: linear-gradient(135deg, #ffdd00 0%, #ff0055 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 20px rgba(255, 0, 85, 0.4);
+}
+
+button#transfer:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(255, 0, 85, 0.6);
+}
+
+button#transfer:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .Text {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .Text textarea {
+        height: 150px;
+        border-right: none !important;
+        border-bottom: 1px solid #333;
+    }
+
+    .Text textarea:last-child {
+        border-bottom: none;
+    }
+
+    .selectArea {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .select1,
+    .select2 {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .select1 {
+        flex-direction: row;
+    }
+}
